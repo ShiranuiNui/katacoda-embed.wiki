@@ -79,7 +79,21 @@ add_shortcode('katacoda', 'katacodaFunc');
 WordPressにはいくつかの外部サイトを用いたユーザー認証用のプラグインがありますが、今回は[Nextend Social Login and Register](https://ja.wordpress.org/plugins/nextend-facebook-connect/)を用いました。
 
 このプラグインを用いて、Googleのアカウントでログイン出来るように設定しました。  
-設定方法等は[プラグインのドキュメントの通り](https://nextendweb.com/nextend-social-login-docs/provider-google/)であるので割愛します。
+
+プラグインのインストール後、WordPressのAdmin画面から、「設定」から「Nextend Social Login」にアクセスしますと、各SNSとの連携の設定が出来ます。
+各SNSの設定画面に設定方法が書いてありますが、今回は簡単にGoogleでの設定方法をご紹介します。
+
+1. WordPressのAdmin画面から、「設定」→「Nextend Social Login」に行き、「Google」を選択して下さい。「Authorized domains(承認済みの JavaScript 生成元)」と「Authorised redirect URIs(承認済みのリダイレクト URI)」に入力すべき文字列が表示されていますので、控えておいて下さい。
+1. [Googleのデベロッパーコンソール](https://console.developers.google.com/apis/)にアクセスします。
+1. 必要であればプロジェクトを作成します。
+1. 「APIとサービス」から、「OAuth 同意画面」に行き、「外部」又は「内部」を選択して下さい。今回は実証目的の為、「内部」を選びました。
+1. 「認証情報」から、「認証情報を作成」を選び、「OAuth クライアントID」を選びます。
+1. 「アプリケーションの種類」から「ウェブ アプリケーション」を選びます。「承認済みの JavaScript 生成元」と「承認済みのリダイレクト URI」に、1番でメモした文字列を入力して下さい。
+1. 「作成」を押しますと、クライアントIDとシークレットが表示されますので、控えておいて下さい。
+1. WordPressのAdmin画面のプラグインの設定画面に、クライアントIDとシークレットを入力して下さい。
+1. テストを行い、画像のような画面になれば設定完了です。
+
+![プラグインの設定画面](https://github.com/ShiranuiNui/katacoda-embed/wiki/images/image4.png)
 
 ## ユーザー認証を行い、ユーザー情報をKatacodaに渡す
 
